@@ -1,18 +1,80 @@
-Implémentation orientée objet du Jeu de la vie de John Conway en C++17, réalisée dans le cadre du projet de Programmation Orientée Objet.Le programme permet de simuler l'évolution d'une grille cellulaire à partir d'un fichier d'entrée selon deux modes :Mode console : sauvegarde de chaque génération dans un dossier dédié (<nom_fichier>_out/).Mode graphique : affichage temps réel via SFML 3 avec contrôle de la vitesse de simulation.Principe et particularités du Jeu de la vieConçu par le mathématicien John Horton Conway en 1970, le Jeu de la vie est un automate cellulaire : un jeu « sans joueur » où l'évolution du système est entièrement déterminée par son état initial, sans intervention extérieure au cours de la simulation.Règles d'évolutionLa simulation se déroule sur une grille bidimensionnelle de cellules pouvant prendre deux états : vivante (1) ou morte (0). À chaque génération, toutes les cellules évoluent simultanément en fonction de leurs 8 voisines (voisinage de Moore : horizontal, vertical et diagonal) :Naissance : une cellule morte possédant exactement 3 voisines vivantes devient vivante à la génération suivante.Survie : une cellule vivante possédant 2 ou 3 voisines vivantes reste vivante.Mort : dans tous les autres cas, la cellule meurt ou reste morte (par isolement si elle a moins de 2 voisines vivantes, ou par surpopulation si elle en a plus de 3).Phénomènes remarquables et motifs classiquesMalgré la simplicité de ses règles, le Jeu de la vie fait émerger des comportements complexes :Structures stables (still lifes) : motifs qui n'évoluent plus d'une génération à l'autre (ex. le bloc $2 \times 2$ ou la ruche).Oscillateurs : motifs qui reviennent à leur état initial après un nombre fixe de générations (ex. le clignotant de période 2).Vaisseaux (spaceships) : motifs qui se déplacent à travers la grille en conservant leur forme au fil des cycles (ex. le planeur ou glider, utilisé dans le fichier data/exemple.txt).Conditions d'arrêt : la simulation s'interrompt automatiquement si la grille atteint un état stable (aucune évolution entre $t$ et $t+1$) ou lorsque le nombre maximal d'itérations est atteint.Architecture du projetLe code est organisé de manière à séparer la logique métier de l'affichage et des entrées/sorties :.
+# Jeu de la vie (C++ / SFML)
+
+Implémentation orientée objet du Jeu de la vie de John Conway en C++17, réalisée dans le cadre du projet de Programmation Orientée Objet.
+
+Le programme permet de simuler l'évolution d'une grille cellulaire à partir d'un fichier d'entrée selon deux modes :
+
+* Mode console : sauvegarde de chaque génération dans un dossier dédié (`<nom_fichier>_out/`).
+* Mode graphique : affichage temps réel via SFML 3 avec contrôle de la vitesse de simulation.
+
+Principe et particularités du Jeu de la vie
+Conçu par le mathématicien John Horton Conway en 1970, le Jeu de la vie est un automate cellulaire : un jeu « sans joueur » où l'évolution du système est entièrement déterminée par son état initial, sans intervention extérieure au cours de la simulation.
+
+Règles d'évolution
+La simulation se déroule sur une grille bidimensionnelle de cellules pouvant prendre deux états : vivante (1) ou morte (0). À chaque génération, toutes les cellules évoluent simultanément en fonction de leurs 8 voisines (voisinage de Moore : horizontal, vertical et diagonal) :
+
+* Naissance : une cellule morte possédant exactement 3 voisines vivantes devient vivante à la génération suivante.
+* Survie : une cellule vivante possédant 2 ou 3 voisines vivantes reste vivante.
+* Mort : dans tous les autres cas, la cellule meurt ou reste morte (par isolement si elle a moins de 2 voisines vivantes, ou par surpopulation si elle en a plus de 3).
+
+Phénomènes remarquables et motifs classiques
+Malgré la simplicité de ses règles, le Jeu de la vie fait émerger des comportements complexes :
+
+* Structures stables (still lifes) : motifs qui n'évoluent plus d'une génération à l'autre (ex. le bloc $2 \times 2$ ou la ruche).
+* Oscillateurs : motifs qui reviennent à leur état initial après un nombre fixe de générations (ex. le clignotant de période 2).
+* Vaisseaux (spaceships) : motifs qui se déplacent à travers la grille en conservant leur forme au fil des cycles (ex. le planeur ou glider, utilisé dans le fichier data/exemple.txt).
+* Conditions d'arrêt : la simulation s'interrompt automatiquement si la grille atteint un état stable (aucune évolution entre $t$ et $t+1$) ou lorsque le nombre maximal d'itérations est atteint.
+
+Architecture du projet
+Le code est organisé de manière à séparer la logique métier de l'affichage et des entrées/sorties :
+.
 ├── data/               # Fichiers texte décrivant les grilles initiales
 ├── include/            # Fichiers d'en-tête (.hpp)
 ├── src/                # Fichiers sources (.cpp)
 ├── tests/              # Jeux de tests et validations
 ├── uml/                # Diagrammes UML (classes, activité, séquence)
 └── Makefile            # Compilation du projet
-Choix de conception (POO)EtatCellule (EtatVivant, EtatMort) : modélisation polymorphique de l'état d'une cellule.Cellule : encapsule son état courant via un pointeur intelligent (std::unique_ptr).RegleEvolution (RegleConway) : hiérarchie dédiée aux règles de transition afin de pouvoir faire évoluer les règles sans modifier la grille.Grille : gestion de la matrice 2D, du comptage des voisins et du calcul de la génération suivante.Jeu : orchestration des itérations et détection des conditions d'arrêt (grille stable ou limite d'itérations).GestionnaireFichier & VueSFML : découplage complet de la persistance fichier et du rendu graphique.Prérequis et compilationDépendancesCompilateur compatible C++17 (g++)SFML 3.x (libsfml-dev ou installation manuelle)makeCompiler le projetmake
-Pour nettoyer les fichiers objets et l'exécutable :make clean
-UtilisationFormat du fichier d'entréeLa première ligne indique le nombre de lignes et de colonnes, suivie de la matrice initiale (1 = vivante, 0 = morte) :5 10
+
+Choix de conception (POO)
+
+* EtatCellule (EtatVivant, EtatMort) : modélisation polymorphique de l'état d'une cellule.
+* Cellule : encapsule son état courant via un pointeur intelligent (std::unique_ptr).
+* RegleEvolution (RegleConway) : hiérarchie dédiée aux règles de transition afin de pouvoir faire évoluer les règles sans modifier la grille.
+* Grille : gestion de la matrice 2D, du comptage des voisins et du calcul de la génération suivante.
+* Jeu : orchestration des itérations et détection des conditions d'arrêt (grille stable ou limite d'itérations).
+* GestionnaireFichier & VueSFML : découplage complet de la persistance fichier et du rendu graphique.
+
+Prérequis et compilation
+Dépendances
+
+* Compilateur compatible C++17 (g++)
+* SFML 3.x (libsfml-dev ou installation manuelle)
+* make
+
+Compiler le projet
+make
+Pour nettoyer les fichiers objets et l'exécutable :
+make clean
+
+Utilisation
+Format du fichier d'entrée
+La première ligne indique le nombre de lignes et de colonnes, suivie de la matrice initiale (1 = vivante, 0 = morte) :
+5 10
 0 0 1 0 0 0 0 0 0 0
 0 0 0 1 0 0 0 0 0 0
 0 1 1 1 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
-Lancer en mode console./jeu_de_la_vie data/exemple.txt console 10
-Les grilles générées sont enregistrées dans le dossier exemple_out/.Lancer en mode graphique (SFML)./jeu_de_la_vie data/exemple.txt graphique 200
-Le dernier paramètre correspond au délai en millisecondes entre deux générations.Touches clavier : Flèche Haut pour accélérer la simulation, Flèche Bas pour la ralentir.Exécuter les tests unitaires./jeu_de_la_vie --test
+
+Lancer en mode console
+./jeu_de_la_vie data/exemple.txt console 10
+Les grilles générées sont enregistrées dans le dossier exemple_out/.
+
+Lancer en mode graphique (SFML)
+./jeu_de_la_vie data/exemple.txt graphique 200
+
+* Le dernier paramètre correspond au délai en millisecondes entre deux générations.
+* Touches clavier : Flèche Haut pour accélérer la simulation, Flèche Bas pour la ralentir.
+
+Exécuter les tests unitaires
+./jeu_de_la_vie --test
