@@ -1,63 +1,135 @@
-#include "Jeu.hpp"              // Orchestration de la grille, de la règle et des générations
-#include "TestsUnitaires.hpp"   // Suite de vérifications automatisées (TestsUnitaires::executerTousLesTests)
-#include "VueSFML.hpp"          // Interface graphique SFML et boucle d'événements
-#include <iostream>             // Pour l'affichage console (messages d'aide, erreurs, résultats)
-#include <string>               // Pour analyser les arguments de la ligne de commande
-#include <vector>               // Pour définir un motif initial sous forme de matrice d'entiers
+#include "Jeu.hpp"
+#include "RegleEvolution.hpp"
+#include "TestsUnitaires.hpp"
+#include "VueSFML.hpp"
+
+#include <filesystem>
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
+namespace fs = std::filesystem;
 
 namespace {
-// Motif classique du "planeur" (glider) de Conway : se déplace en diagonale au fil des générations
-const std::vector<std::vector<int>> MOTIF_PLANEUR = {
-    {0, 1, 0},
-    {0, 0, 1},
-    {1, 1, 1}
-};
 
-// Affiche une aide rapide en cas d'arguments inconnus ou de demande d'aide
-void afficherAide() {
+// Affiche l'aide des modes disponibles sur la sortie standard
+void afficherAide(const char* nomProgramme) {
     std::cout << "Usage :\n"
-              << "  ./jeu_de_la_vie            Lance la simulation graphique SFML\n"
-              << "  ./jeu_de_la_vie --test     Execute les tests unitaires puis quitte\n"
-              << "  ./jeu_de_la_vie --help     Affiche cette aide\n";
+              << "  " << nomProgramme << "                                                    Lance la simulation graphique SFML\n"
+              << "  " << nomProgramme << " --test                                             Execute les tests unitaires puis quitte\n"
+              << "  " << nomProgramme << " --help                                             Affiche cette aide\n"
+              << "  " << nomProgramme << " <fichier_grille> --console [max_iter] [--torique]  Mode console (fichiers d'iterations)\n"
+              << "  " << nomProgramme << " <fichier_grille> --gui [max_iter] [--torique]      Mode graphique SFML\n";
 }
-} // namespace
 
-int main(int argc, char* argv[]) {
-    // 1. Si un argument est passé, vérifie s'il s'agit des tests unitaires ou de l'aide
-    if (argc > 1) {
-        std::string arg = argv[1];
-        if (arg == "--test" || arg == "test") {
-            // Retourne 0 si tous les tests réussissent, 1 en cas d'échec (standard Unix)
-            return TestsUnitaires::executerTousLesTests() ? 0 : 1;
+// Exécute la simulation en mode console et écrit chaque génération dans <nom_fichier>_out/iter_X.txt
+int executerModeConsole(const std::string& fichierGrille, int maxIter, bool torique) {
+    Jeu jeu(1, 1, torique, std::make_unique<RegleConway>());
+    jeu.chargerDepuisFichier(fichierGrille, torique);
+
+    // Prépare un dossier de sortie dédié à partir du nom du fichier d'entrée (ex: glider -> glider_out)
+    fs::path cheminEntree(fichierGrille);
+    std::string dossierSortie = cheminEntree.stem().string() + "_out";
+    fs::create_directories(dossierSortie);
+
+    for (int iter = 0; iter <= maxIter; ++iter) {
+        std::string cheminSortie = dossierSortie + "/iter_" + std::to_string(iter) + ".txt";
+        jeu.sauvegarderDansFichier(cheminSortie);
+
+        // Arrêt anticipé si on a atteint le nombre maximal d'itérations demandé
+        if (iter == maxIter) {
+            break;
         }
-        if (arg == "--help" || arg == "-h") {
-            afficherAide();
-            return 0;
+
+        // Sauvegarde l'état courant avant évolution pour détecter si la grille est stable
+        Grille grilleAvant = jeu.getGrille();
+        jeu.prochaineGeneration();
+
+        if (jeu.getGrille().estEgale(grilleAvant)) {
+            std::cout << "Stabilite atteinte a la generation " << jeu.getGeneration() << ".\n";
+            jeu.sauvegarderDansFichier(dossierSortie + "/iter_" + std::to_string(jeu.getGeneration()) + ".txt");
+            break;
         }
-        std::cerr << "Argument inconnu : " << arg << "\n";
-        afficherAide();
-        return 1;
-    }
-
-    // 2. Sinon, initialise et lance la simulation graphique avec SFML
-    try {
-        const int lignes = 30;
-        const int colonnes = 40;
-        const bool modeTorique = true; // Rebouclage sur les bords activé
-
-        // Crée le jeu avec RegleConway par défaut et démarre en pause pour laisser placer/observer
-        Jeu jeu(lignes, colonnes, modeTorique);
-        jeu.placerMotif(5, 5, MOTIF_PLANEUR);
-        jeu.setPause(true); // Appuyer sur Espace dans la fenêtre pour démarrer / mettre en pause
-
-        // Construit la vue (20 px par cellule, 0.15 s entre deux générations) et lance la boucle
-        VueSFML vue(jeu, 20.f, 0.15f);
-        vue.executer();
-    } catch (const std::exception& e) {
-        // Intercepte proprement toute exception levée (dimensions invalides, erreur d'initialisation, etc.)
-        std::cerr << "Erreur fatale : " << e.what() << "\n";
-        return 1;
     }
 
     return 0;
+}
+
+// Exécute la simulation en mode graphique SFML 3.0
+int executerModeGUI(const std::string& fichierGrille, bool torique) {
+    Jeu jeu(1, 1, torique, std::make_unique<RegleConway>());
+    jeu.chargerDepuisFichier(fichierGrille, torique);
+
+    VueSFML vue(jeu);
+    vue.executer();
+    return 0;
+}
+
+} // namespace
+
+int main(int argc, char* argv[]) {
+    try {
+        // Cas 1 : aucun argument -> lance la GUI sur data/glider.txt
+        if (argc == 1) {
+            return executerModeGUI("data/glider.txt", false);
+        }
+
+        std::string premierArg = argv[1];
+
+        if (premierArg == "--help" || premierArg == "-h") {
+            afficherAide(argv[0]);
+            return 0;
+        }
+
+        if (premierArg == "--test") {
+            // executerTousLesTests() renvoie un bool -> converti en code de retour shell (0 = OK, 1 = échec)
+            return TestsUnitaires::executerTousLesTests() ? 0 : 1;
+        }
+
+        if (!premierArg.empty() && premierArg[0] == '-') {
+            std::cerr << "Argument inconnu : " << premierArg << "\n";
+            afficherAide(argv[0]);
+            return 1;
+        }
+
+        // Cas 2 : <fichier_grille> suivi d'options dans n'importe quel ordre
+        std::string fichierGrille = premierArg;
+        std::string mode = "--gui";
+        int maxIter = 100;
+        bool torique = false;
+
+        for (int i = 2; i < argc; ++i) {
+            std::string arg = argv[i];
+
+            if (arg == "--console" || arg == "--gui") {
+                mode = arg;
+            } else if (arg == "--torique") {
+                torique = true;
+            } else if (!arg.empty() && arg[0] == '-') {
+                std::cerr << "Argument inconnu : " << arg << "\n";
+                afficherAide(argv[0]);
+                return 1;
+            } else {
+                // Tente de lire un entier positif ou nul pour max_iter
+                size_t pos = 0;
+                int valeur = std::stoi(arg, &pos);
+                if (pos != arg.size() || valeur < 0) {
+                    std::cerr << "Argument inconnu : " << arg << "\n";
+                    afficherAide(argv[0]);
+                    return 1;
+                }
+                maxIter = valeur;
+            }
+        }
+
+        if (mode == "--console") {
+            return executerModeConsole(fichierGrille, maxIter, torique);
+        }
+        return executerModeGUI(fichierGrille, torique);
+
+    } catch (const std::exception& e) {
+        std::cerr << "Erreur : " << e.what() << "\n";
+        return 1;
+    }
 }
