@@ -1,8 +1,8 @@
 #include "TestsUnitaires.hpp"       // Inclut la déclaration de la classe TestsUnitaires
 #include "Jeu.hpp"                  // Pour tester la classe Jeu et ses générations
 #include "GestionnaireFichier.hpp"  // Pour tester charger() et sauvegarder()
-#include <iostream>                 // Pour afficher les résultats des tests dans la console
 #include <cstdio>                   // Pour supprimer le fichier temporaire de test (std::remove)
+#include <iostream>                 // Pour afficher les résultats des tests dans la console
 #include <vector>                   // Pour construire des motifs sous forme de matrice d'entiers
 
 namespace {
@@ -86,7 +86,7 @@ bool TestsUnitaires::testObstacles() {
 }
 
 bool TestsUnitaires::testMotifsEtComparaison() {
-    // Motif simple en croix / ligne de 3 cellules vivantes (clignotant / blinker)
+    // Motif en ligne de 3 cellules vivantes (clignotant / blinker)
     std::vector<std::vector<int>> motif = {
         {0, 1, 0},
         {0, 1, 0},
@@ -152,7 +152,7 @@ bool TestsUnitaires::testJeu() {
 
     // Après 1 étape, le clignotant devient vertical : (1,2), (2,2) et (3,2) doivent être vivants
     const Grille& g = jeu.getGrille();
-    if (!g.getCellule(1, 2).estVivant() || !g.getCellule(2, 2).estVivant() || !g.getCellule(3, 2).estVivant()) {
+    if (!g.getCellule(1, 2).estVivante() || !g.getCellule(2, 2).estVivante() || !g.getCellule(3, 2).estVivante()) {
         return echec("testJeu", "Le clignotant aurait du pivoter verticalement");
     }
 
