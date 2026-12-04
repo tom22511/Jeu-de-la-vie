@@ -25,9 +25,9 @@ La simulation se déroule sur une grille bidimensionnelle de cellules pouvant pr
 
 Malgré la simplicité de ses règles, le Jeu de la vie fait émerger des comportements complexes :
 
-* **Structures stables (still lifes) :** motifs qui n'évoluent plus d'une génération à l'autre (ex. le bloc `2×2` ou la ruche).
-* **Oscillateurs :** motifs qui reviennent à leur état initial après un nombre fixe de générations (ex. le clignotant de période 2).
-* **Vaisseaux (spaceships) :** motifs qui se déplacent à travers la grille en conservant leur forme au fil des cycles (ex. le planeur ou *glider*).
+* **Nature morte (*still lifes*) :** motifs qui n'évoluent plus d'une génération à l'autre (ex. *Block*, *Beehive*, *Boat*).
+* **Oscillateurs (*oscillators*) :** motifs qui reviennent à leur état initial après un nombre fixe de générations (ex. *Toad* de période 2, *Pulsar* de période 3).
+* **Vaisseaux (*spaceships*) :** motifs qui se déplacent à travers la grille en conservant leur forme au fil des cycles (ex. *LWSS*, *HWSS*, ou le planeur / *glider*).
 * **Conditions d'arrêt :** la simulation s'interrompt automatiquement si la grille atteint un état stable (aucune évolution entre `t` et `t + 1`) ou lorsque le nombre maximal d'itérations est atteint.
 
 ---
@@ -39,6 +39,19 @@ Le code est organisé de manière à séparer la logique métier, l'affichage gr
 ```text
 .
 ├── data/                    # Fichiers texte décrivant les grilles initiales
+│   ├── exemple.txt
+│   └── glider.txt
+├── image/                   # Illustrations des motifs classiques
+│   ├── nature_morte/
+│   │   ├── Beehive.png
+│   │   ├── Block.png
+│   │   └── Boat.png
+│   ├── oscillateur/
+│   │   ├── Pulsar.gif
+│   │   └── Toad.gif
+│   └── vaisseau/
+│       ├── HWSS.gif
+│       └── LWSS.gif
 ├── include/                 # Fichiers d'en-tête (.hpp)
 │   ├── Cellule.hpp
 │   ├── EtatCellule.hpp
@@ -100,15 +113,20 @@ make clean
 
 ### Format du fichier d'entrée
 
-La première ligne indique le nombre de lignes et de colonnes, suivie de la matrice initiale (`1` = vivante, `0` = morte) :
+La première ligne indique le nombre de lignes et de colonnes, suivie de la matrice initiale (`1` = vivante, `0` = morte) — exemple extrait de `data/glider.txt` :
 
 ```text
-5 10
-0 0 1 0 0 0 0 0 0 0
-0 0 0 1 0 0 0 0 0 0
-0 1 1 1 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 0 0
+10 15
+0 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+0 1 1 1 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 ```
 
 ### Lancer en mode console
@@ -133,3 +151,123 @@ Les grilles générées sont enregistrées dans le dossier `glider_out/`.
 ```bash
 ./jeu_de_la_vie --test
 ```
+
+---
+
+## Motifs classiques prêts à tester
+
+Tu peux copier l'un de ces motifs dans un fichier `.txt` (par exemple dans `data/`) puis le lancer avec `./jeu_de_la_vie data/<motif>.txt --gui 150`.
+
+### Nature morte (*Still lifes*)
+
+* **Block** :
+  <br>
+  <img src="image/nature_morte/Block.png" alt="Block" width="140" />
+
+  ```text
+  4 4
+  0 0 0 0
+  0 1 1 0
+  0 1 1 0
+  0 0 0 0
+  ```
+
+* **Beehive** :
+  <br>
+  <img src="image/nature_morte/Beehive.png" alt="Beehive" width="160" />
+
+  ```text
+  6 6
+  0 0 0 0 0 0
+  0 0 1 1 0 0
+  0 1 0 0 1 0
+  0 0 1 1 0 0
+  0 0 0 0 0 0
+  0 0 0 0 0 0
+  ```
+
+* **Boat** :
+  <br>
+  <img src="image/nature_morte/Boat.png" alt="Boat" width="150" />
+
+  ```text
+  5 5
+  0 0 0 0 0
+  0 1 1 0 0
+  0 1 0 1 0
+  0 0 1 0 0
+  0 0 0 0 0
+  ```
+
+### Vaisseau (*Spaceships*)
+
+* **Lightweight spaceship (LWSS)** :
+  <br>
+  <img src="image/vaisseau/LWSS.gif" alt="LWSS" width="180" />
+
+  ```text
+  6 7
+  0 0 0 0 0 0 0
+  0 0 1 0 0 1 0
+  0 1 0 0 0 0 0
+  0 1 0 0 0 1 0
+  0 1 1 1 1 0 0
+  0 0 0 0 0 0 0
+  ```
+
+* **Heavyweight spaceship (HWSS)** :
+  <br>
+  <img src="image/vaisseau/HWSS.gif" alt="HWSS" width="200" />
+
+  ```text
+  8 9
+  0 0 0 0 0 0 0 0 0
+  0 0 0 1 0 0 1 0 0
+  0 0 1 0 0 0 0 0 0
+  0 0 1 0 0 0 0 1 0
+  0 0 1 1 1 1 1 1 0
+  0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0
+  ```
+
+### Oscillateur (*Oscillators*)
+
+* **Toad (période 2)** :
+  <br>
+  <img src="image/oscillateur/Toad.gif" alt="Toad" width="160" />
+
+  ```text
+  6 6
+  0 0 0 0 0 0
+  0 0 0 0 0 0
+  0 0 1 1 1 0
+  0 1 1 1 0 0
+  0 0 0 0 0 0
+  0 0 0 0 0 0
+  ```
+
+* **Pulsar (période 3)** :
+  <br>
+  <img src="image/oscillateur/Pulsar.gif" alt="Pulsar" width="240" />
+
+  ```text
+  17 17
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 1 1 1 0 0 0 1 1 1 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 0 0 1 1 1 0 0 0 1 1 1 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 1 1 1 0 0 0 1 1 1 0 0 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 1 0 0 0 0 1 0 1 0 0 0 0 1 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 1 1 1 0 0 0 1 1 1 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  ```
