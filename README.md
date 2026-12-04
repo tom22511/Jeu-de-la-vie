@@ -199,39 +199,7 @@ Tu peux copier l'un de ces motifs dans un fichier `.txt` (par exemple dans `data
   0 0 0 0 0
   ```
 
-### Vaisseau (*Spaceships*)
-
-* **Lightweight spaceship (LWSS)** :
-  <br>
-  <img src="image/vaisseau/LWSS.gif" alt="LWSS" width="180" />
-
-  ```text
-  6 7
-  0 0 0 0 0 0 0
-  0 0 1 0 0 1 0
-  0 1 0 0 0 0 0
-  0 1 0 0 0 1 0
-  0 1 1 1 1 0 0
-  0 0 0 0 0 0 0
-  ```
-
-* **Heavyweight spaceship (HWSS)** :
-  <br>
-  <img src="image/vaisseau/HWSS.gif" alt="HWSS" width="200" />
-
-  ```text
-  8 9
-  0 0 0 0 0 0 0 0 0
-  0 0 0 1 0 0 1 0 0
-  0 0 1 0 0 0 0 0 0
-  0 0 1 0 0 0 0 1 0
-  0 0 1 1 1 1 1 1 0
-  0 0 0 0 0 0 0 0 0
-  0 0 0 0 0 0 0 0 0
-  0 0 0 0 0 0 0 0 0
-  ```
-
-### Oscillateur (*Oscillators*)
+  ### Oscillateur (*Oscillators*)
 
 * **Toad (période 2)** :
   <br>
@@ -270,4 +238,36 @@ Tu peux copier l'un de ces motifs dans un fichier `.txt` (par exemple dans `data
   0 0 0 0 1 1 1 0 0 0 1 1 1 0 0 0 0
   0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
   0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  ```
+
+### Vaisseau (*Spaceships*)
+
+* **Lightweight spaceship (LWSS)** :
+  <br>
+  <img src="image/vaisseau/LWSS.gif" alt="LWSS" width="180" />
+
+  ```text
+  6 7
+  0 0 0 0 0 0 0
+  0 0 1 0 0 1 0
+  0 1 0 0 0 0 0
+  0 1 0 0 0 1 0
+  0 1 1 1 1 0 0
+  0 0 0 0 0 0 0
+  ```
+
+* **Heavyweight spaceship (HWSS)** :
+  <br>
+  <img src="image/vaisseau/HWSS.gif" alt="HWSS" width="200" />
+
+  ```text
+  8 9
+  0 0 0 0 0 0 0 0 0
+  0 0 0 1 0 0 1 0 0
+  0 0 1 0 0 0 0 0 0
+  0 0 1 0 0 0 0 1 0
+  0 0 1 1 1 1 1 1 0
+  0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0
+  0 0 0 0 0 0 0 0 0
   ```
