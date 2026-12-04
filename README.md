@@ -199,7 +199,7 @@ Tu peux copier l'un de ces motifs dans un fichier `.txt` (par exemple dans `data
   0 0 0 0 0
   ```
 
-  ### Oscillateur (*Oscillators*)
+### Oscillateur (*Oscillators*)
 
 * **Toad (période 2)** :
   <br>
