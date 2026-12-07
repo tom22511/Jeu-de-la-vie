@@ -70,9 +70,9 @@ int executerModeGUI(const std::string& fichierGrille, bool torique) {
 
 int main(int argc, char* argv[]) {
     try {
-        // Cas 1 : aucun argument -> lance la GUI sur data/glider.txt
+        // Cas 1 : aucun argument -> lance la GUI sur data/Initial.txt
         if (argc == 1) {
-            return executerModeGUI("data/glider.txt", false);
+            return executerModeGUI("data/Initial.txt", false);
         }
 
         std::string premierArg = argv[1];
