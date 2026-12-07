@@ -1,6 +1,6 @@
-# Jeu de la vie — C++17 / SFML 3
+# Jeu de la vie — C++ / SFML 3
 
-Projet de simulation du **Jeu de la vie** en C++17 et SFML 3, structuré selon les principes de la Programmation Orientée Objet.
+Projet de simulation du **Jeu de la vie** en C++ et SFML 3, structuré selon les principes de la Programmation Orientée Objet.
 
 Le programme permet de simuler l'évolution d'une grille cellulaire à partir d'un fichier d'entrée selon deux modes :
 
