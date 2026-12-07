@@ -21,6 +21,17 @@ La simulation se déroule sur une grille bidimensionnelle de cellules pouvant pr
 * **Survie :** une cellule vivante possédant **2** ou **3** voisines vivantes reste vivante.
 * **Mort :** dans tous les autres cas, la cellule meurt ou reste morte (par isolement si elle a moins de 2 voisines vivantes, ou par surpopulation si elle en a plus de 3).
 
+### Types de cellules et obstacles
+
+En plus des états classiques, le projet gère des **cellules obstacles** (`EtatObstacle`) permettant de contraindre la propagation des motifs sur la grille :
+
+| Valeur | État | Comportement lors de la simulation |
+| :---: | :--- | :--- |
+| **`0`** | **Cellule morte** (`EtatMort`) | Peut devenir vivante (`1`) si elle a exactement 3 voisines vivantes.
+| **`1`** | **Cellule vivante** (`EtatVivant`) | Survit avec 2 ou 3 voisines vivantes, sinon meurt (`0`).
+| **`2`** | **Obstacle verrouillé** (`EtatObstacle(false)`) | Reste figé en permanence (ne naît pas, ne meurt pas et n'est pas compté comme cellule vivante).
+| **`3`** | **Obstacle modifiable** (`EtatObstacle(true)`) | Reste figé au fil des générations, mais peut être écrasé lors du placement d'un motif ou d'une édition.
+
 ## Phénomènes remarquables et motifs classiques
 
 Malgré la simplicité de ses règles, le Jeu de la vie fait émerger des comportements complexes :
