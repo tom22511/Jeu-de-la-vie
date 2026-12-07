@@ -156,7 +156,7 @@ La première ligne indique le nombre de lignes et de colonnes, suivie de la matr
 ./jeu_de_la_vie data/glider.txt --console 5
 ```
 
-5 pour le nombre d'itérations, changement au choix. 
+5 pour le nombre d'itérations, changement au choix.\n
 Les grilles générées sont enregistrées dans le dossier `glider_out/`.
 
 
