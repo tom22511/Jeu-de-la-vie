@@ -166,7 +166,7 @@ Les grilles générées sont enregistrées dans le dossier `glider_out/`.
 
 ## Motifs classiques prêts à tester
 
-On peut copier l'un de ces motifs dans un fichier `.txt` (par exemple dans `data/`) puis le lancer avec `./jeu_de_la_vie data/<motif>.txt --gui 150`.
+On peut copier l'un de ces motifs dans le fichier glider.txt puis le lancer avec `./jeu_de_la_vie data/glider.txt --gui 100 --torique`.
 
 ### Nature morte (*Still lifes*)
 
