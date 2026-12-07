@@ -4,7 +4,7 @@
 
 class GestionnaireFichier {
 public:
-    // Charge une grille depuis un fichier texte (ex. : un motif de départ comme un glider).
+    // Charge une grille depuis un fichier texte (ex. : la grille avec le motif de départ comme un glider).
     // "static" permet d'appeler GestionnaireFichier::charger(...) sans créer d'instance de la classe.
     // "const std::string&" évite de copier inutilement la chaîne du chemin.
     // "bool torique = false" : par défaut, la grille n'est pas torique, sauf si on précise true.
