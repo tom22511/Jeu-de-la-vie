@@ -25,12 +25,12 @@ La simulation se déroule sur une grille bidimensionnelle de cellules. À chaque
 
 En plus des états classiques, le projet gère des **cellules obstacles** (`EtatObstacle`) permettant de contraindre la propagation des motifs sur la grille :
 
-| Valeur | État | Comportement lors de la simulation | Modifiable (placement de motifs / interaction) |
-| :---: | :--- | :--- | :---: |
-| **`0`** | **Cellule morte** (`EtatMort`) | Peut devenir vivante (`1`) si elle a exactement 3 voisines vivantes. | Oui |
-| **`1`** | **Cellule vivante** (`EtatVivant`) | Survit avec 2 ou 3 voisines vivantes, sinon meurt (`0`). | Oui |
-| **`2`** | **Obstacle verrouillé** (`EtatObstacle(false)`) | Reste figé en permanence (ne naît pas, ne meurt pas et n'est pas compté comme cellule vivante). | Non |
-| **`3`** | **Obstacle modifiable** (`EtatObstacle(true)`) | Reste figé au fil des générations, mais peut être écrasé lors du placement d'un motif ou d'une édition. | Oui |
+| Valeur | État | Comportement lors de la simulation |
+| :---: | :--- | :--- |
+| **`0`** | **Cellule morte** (`EtatMort`) | Peut devenir vivante (`1`) si elle a exactement 3 voisines vivantes.
+| **`1`** | **Cellule vivante** (`EtatVivant`) | Survit avec 2 ou 3 voisines vivantes, sinon meurt (`0`).
+| **`2`** | **Obstacle verrouillé** (`EtatObstacle(false)`) | Reste figé en permanence (ne naît pas, ne meurt pas et n'est pas compté comme cellule vivante).
+| **`3`** | **Obstacle modifiable** (`EtatObstacle(true)`) | Reste figé au fil des générations, mais peut être écrasé lors du placement d'un motif ou d'une édition.
 
 ## Phénomènes remarquables et motifs classiques
 
