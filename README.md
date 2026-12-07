@@ -29,8 +29,8 @@ En plus des états classiques, le projet gère des **cellules obstacles** (`Etat
 | :---: | :--- | :--- |
 | **`0`** | **Cellule morte** (`EtatMort`) | Peut devenir vivante (`1`) si elle a exactement 3 voisines vivantes.
 | **`1`** | **Cellule vivante** (`EtatVivant`) | Survit avec 2 ou 3 voisines vivantes, sinon meurt (`0`).
-| **`2`** | **Obstacle verrouillé** (`EtatObstacle(false)`) | Reste figé en permanence (ne naît pas, ne meurt pas et n'est pas compté comme cellule vivante).
-| **`3`** | **Obstacle modifiable** (`EtatObstacle(true)`) | Reste figé au fil des générations, mais peut être écrasé lors du placement d'un motif ou d'une édition.
+| **`2`** | **Obstacle mort** (`EtatObstacle(false)`) | Reste figé sur la grille en agissant comme une cellule mort (cellule grisée).
+| **`3`** | **Obstacle vivant** (`EtatObstacle(true)`) | Reste figé sur la grille en agissant comme une cellule vivante (cellule rouge).
 
 ## Phénomènes remarquables et motifs classiques
 
