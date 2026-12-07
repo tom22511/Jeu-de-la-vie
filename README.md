@@ -147,6 +147,14 @@ La première ligne indique le nombre de lignes et de colonnes, suivie de la matr
 
 Les grilles générées sont enregistrées dans le dossier `glider_out/`.
 
+### Supprimer les fichiers d'itérations
+
+```bash
+rm -rf *_out
+```
+
+Cela permet de supprimer les anciens fichiers d'itérations pour éviter qu'il en reste des obsolètes quand on réduit le nombre d'itérations ou qu'on change de motif. 
+
 ### Lancer en mode graphique (SFML)
 
 ```bash
