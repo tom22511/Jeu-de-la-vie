@@ -39,7 +39,6 @@ Le code est organisé de manière à séparer la logique métier, l'affichage gr
 ```text
 .
 ├── data/                    # Fichiers texte décrivant les grilles initiales
-│   ├── exemple.txt
 │   └── glider.txt
 ├── image/                   # Illustrations des motifs classiques
 │   ├── nature_morte/
