@@ -39,7 +39,7 @@ Malgré la simplicité de ses règles, le Jeu de la vie fait émerger des compor
 * **Nature morte (*still lifes*) :** motifs qui n'évoluent plus d'une génération à l'autre (ex. *Block*, *Beehive*, *Boat*).
 * **Oscillateurs (*oscillators*) :** motifs qui reviennent à leur état initial après un nombre fixe de générations (ex. *Toad* de période 2, *Pulsar* de période 3).
 * **Vaisseaux (*spaceships*) :** motifs qui se déplacent à travers la grille en conservant leur forme au fil des cycles (ex. *LWSS*, *HWSS*, ou le planeur / *glider*).
-* **Conditions d'arrêt :** la simulation s'interrompt automatiquement si la grille atteint un état stable (aucune évolution entre `t` et `t + 1`) ou lorsque le nombre maximal d'itérations est atteint.
+* **Conditions d'arrêt :** la simulation s'interrompt automatiquement si la grille atteint un état stable (aucune évolution entre `t` et `t + 1`) ou lorsque le nombre maximal d'itérations est atteint (uniquement en console).
 
 ---
 
