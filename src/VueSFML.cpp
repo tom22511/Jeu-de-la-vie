@@ -251,7 +251,7 @@ VueSFML::VueSFML(Jeu& jeuRef, float tailleCell, float intervalle)
     const unsigned int hauteur = hauteurGrille + static_cast<unsigned int>(hauteurBandeau);
 
     // SFML 3 : sf::VideoMode attend un sf::Vector2u ({largeur, hauteur})
-    fenetre.create(sf::VideoMode({largeur, hauteur}), "Jeu de la vie - C++17 / SFML");
+    fenetre.create(sf::VideoMode({largeur, hauteur}), "Jeu de la vie - C++ / SFML");
     fenetre.setFramerateLimit(60);
 }
 
