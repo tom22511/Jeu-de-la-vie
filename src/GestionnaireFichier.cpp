@@ -29,7 +29,7 @@ Grille GestionnaireFichier::charger(const std::string& chemin, bool torique) {
         }
     }
 
-    // Retourne la grille initialisée (déplacement / RVO en C++17)
+    // Retourne la grille initialisée (déplacement / RVO en C++)
     return g;
 }
 
