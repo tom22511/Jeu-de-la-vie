@@ -15,7 +15,7 @@ namespace {
 
 // Affiche l'aide des modes d'exécution disponibles sur la sortie standard
 void afficherAide(const char* nomProgramme) {
-    std::cout << "Usage :\n"
+    std::cout << "Commandes :\n"
               << "  " << nomProgramme << "                                                    Lance la simulation graphique SFML\n"
               << "  " << nomProgramme << " --test                                             Execute les tests unitaires puis quitte\n"
               << "  " << nomProgramme << " --help                                             Affiche cette aide\n"
